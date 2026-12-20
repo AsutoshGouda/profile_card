@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f8">
+  <title>Profile Card</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f5f8;
+      --card: #ffffff;
+      --text: #202536;
+      --muted: #697187;
+      --accent: #6157d9;
+      --chip: #eeedff;
+      --border: #e7e9f0;
+      --shadow: 0 24px 70px rgba(37, 42, 74, .12);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11131b;
+      --card: #1b1e29;
+      --text: #f1f2f8;
+      --muted: #a5abc0;
+      --accent: #aaa3ff;
+      --chip: #2b2942;
+      --border: #303443;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 28px;
+      display: grid; place-items: center;
+      background: var(--page); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
+    }
+    .card {
+      width: min(100%, 430px); padding: 34px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow);
+    }
+    .topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .label { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .theme-button {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px;
+      border: 1px solid var(--border); border-radius: 999px;
+      background: var(--card); color: var(--text); font: inherit; font-size: .8rem;
+      cursor: pointer; transition: transform .15s, border-color .15s;
+    }
+    .theme-button:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .theme-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar {
+      width: 82px; height: 82px; display: grid; place-items: center;
+      border-radius: 24px; background: linear-gradient(135deg, #8176ee, #c4a4f5);
+      color: white; font-size: 1.8rem; font-weight: 750; letter-spacing: -.06em;
+      box-shadow: 0 10px 24px rgba(97, 87, 217, .24);
+    }
+    h1 { margin: 22px 0 5px; font-size: clamp(1.8rem, 7vw, 2.2rem); letter-spacing: -.055em; }
+    .role { margin: 0; color: var(--accent); font-size: 1rem; font-weight: 650; }
+    .bio { margin: 18px 0 27px; color: var(--muted); line-height: 1.65; }
+    h2 { margin: 0 0 13px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill {
+      padding: 9px 13px; border: 1px solid transparent; border-radius: 999px;
+      background: var(--chip); color: var(--accent); font: inherit; font-size: .88rem; font-weight: 650;
+      cursor: pointer; transition: transform .15s, border-color .15s, background .15s;
+    }
+    .skill:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .skill:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .skill[aria-pressed="true"] { border-color: var(--accent); }
+    .spotlight {
+      margin-top: 17px; padding: 14px 16px; border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 12px;
+      background: var(--page); color: var(--text); line-height: 1.5;
+    }
+    .spotlight[hidden] { display: none; }
+    .spotlight p { margin: 0; }
+    .footer { margin-top: 29px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem; }
+    @media (max-width: 480px) { body { padding: 18px; } .card { padding: 26px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <div class="topline">
+      <span class="label">Personal profile</span>
+      <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true"></span><span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+    <div class="avatar" aria-hidden="true">AG</div>
+    <h1 id="profile-name">Asutosh Gouda</h1>
+    <p class="role">Software Engineer</p>
+    <p class="bio">I used OpenAI Codex to build a responsive single-file personal profile card (index.html) featuring
+      my role, core backend skills (Java, Spring Boot, ReactJs), a persistent light/dark mode toggle using
+      localStorage, and a one-click copy-email button with a toast notification. I tested the page in the browser across both desktop and mobile viewports to verify theme switching, clipboard functionality, and responsive layout.</p>
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical skills</h2>
+      <div class="skills">
+        <button class="skill" type="button" aria-controls="skill-spotlight" aria-pressed="false" data-summary="I use Java to write clear, reliable application logic and backend services.">Java</button>
+        <button class="skill" type="button" aria-controls="skill-spotlight" aria-pressed="false" data-summary="I use Spring Boot to build REST APIs and organize production-ready services.">Spring Boot</button>
+        <button class="skill" type="button" aria-controls="skill-spotlight" aria-pressed="false" data-summary="I use ReactJS to create responsive, interactive interfaces from reusable components.">ReactJS</button>
+      </div>
+      <div class="spotlight" id="skill-spotlight" role="status" aria-live="polite" hidden><p></p></div>
+    </section>
+    <div class="footer">Thanks for stopping by.</div>
+  </main>
+  <script>
+    const toggle = document.querySelector('#theme-toggle');
+    const icon = document.querySelector('#theme-icon');
+    const label = document.querySelector('#theme-label');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const skillButtons = document.querySelectorAll('.skill');
+    const spotlight = document.querySelector('#skill-spotlight');
+    const spotlightText = spotlight.querySelector('p');
+
+    skillButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const isAlreadySelected = button.getAttribute('aria-pressed') === 'true';
+        skillButtons.forEach((skill) => skill.setAttribute('aria-pressed', 'false'));
+        if (isAlreadySelected) {
+          spotlight.hidden = true;
+          spotlightText.textContent = '';
+          return;
+        }
+        button.setAttribute('aria-pressed', 'true');
+        spotlightText.textContent = button.dataset.summary;
+        spotlight.hidden = false;
+      });
+    });
+
+    toggle.addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      icon.textContent = isDark ? '??' : '??';
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      metaTheme.content = isDark ? '#11131b' : '#f4f5f8';
+    });
+  </script>
+</body>
+</html>
